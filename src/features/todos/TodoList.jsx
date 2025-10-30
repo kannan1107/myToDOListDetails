@@ -55,11 +55,16 @@ const TodoList = () => {
       return;
     }
 
+  
+
+
     dispatch(reorderTodos({
       startIndex: source.index,
       endIndex: destination.index,
     }));
   };
+
+  
 
   return (
     <div className='p-4'>
@@ -69,7 +74,9 @@ const TodoList = () => {
         <input
           className='w-1/2 p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 shadow-sm'
           value={input}
-          onChange={e => setInput(e.target.value)}
+          onChange={e => setInput(e.target.value)
+            
+          }
           placeholder="Enter new task"
         />
         <button
@@ -80,9 +87,15 @@ const TodoList = () => {
         </button>
       </div>
 
-      <DragDropContext onDragEnd={onDragEnd}>
-        <Droppable droppableId="todos">
-          {(provided) => (
+      <DragDropContext  onDragEnd={onDragEnd}>
+        
+        <Droppable
+          droppableId="todos"
+          isCombineEnabled={false}
+          isDropDisabled={false}
+          ignoreContainerClipping={false}
+        >
+          {(provided, ) => (
             <ul
               className='shadow-lg bg-white rounded-lg p-4 max-w-2xl mx-auto'
               {...provided.droppableProps}
@@ -165,3 +178,8 @@ const TodoList = () => {
 };
 
 export default TodoList;
+
+
+
+
+
